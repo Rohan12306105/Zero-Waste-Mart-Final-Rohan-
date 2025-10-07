@@ -1,0 +1,123 @@
+/* Mobile-Enhanced Performance Styles */
+
+/* Critical mobile viewport fixes */
+.mobile-full-height {
+  height: 100vh;
+  height: calc(var(--mobile-vh, 1vh) * 100);
+  max-height: -webkit-fill-available;
+}
+
+/* Instant touch responses */
+.instant-response {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(79, 70, 229, 0.1);
+  -webkit-touch-callout: none;
+  user-select: none;
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.instant-response:active {
+  transform: scale(0.98) translateZ(0);
+  opacity: 0.95;
+  transition-duration: 0.05s;
+}
+
+/* GPU acceleration for smooth performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: auto;
+}
+
+/* Mobile-optimized scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* Performance optimized animations for mobile */
+@media (max-width: 768px) {
+  /* Faster transitions on mobile */
+  * {
+    animation-duration: 0.15s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  /* Optimize touch targets */
+  button, a, [role="button"], input, select, textarea {
+    min-height: 44px;
+    min-width: auto;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Reduce complex animations */
+  .reduce-animations * {
+    animation: none !important;
+    transition: opacity 0.1s ease !important;
+  }
+  
+  /* Memory conservation for low-end devices */
+  .memory-conserve * {
+    will-change: auto !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+  
+  /* Optimize images for mobile */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    loading: lazy;
+    decoding: async;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .instant-response,
+  .gpu-accelerated {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Critical performance classes */
+.app-container {
+  contain: layout style;
+  overflow-x: hidden;
+}
+
+/* Loading optimization */
+.loading-optimized {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.loading-optimized.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Network-aware optimizations */
+@media (connection: slow) {
+  * {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.05s !important;
+  }
+}
+
+/* Safe area support for notched devices */
+.safe-area-inset {
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}

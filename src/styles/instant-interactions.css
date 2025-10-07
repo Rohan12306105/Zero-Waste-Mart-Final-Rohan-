@@ -1,0 +1,276 @@
+/* Ultra-fast button interactions and smooth transitions */
+
+/* Instant visual feedback for all interactive elements */
+.instant-feedback {
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.instant-feedback:active {
+  transform: scale(0.98) translateZ(0);
+  transition-duration: 0.05s;
+}
+
+/* Zero-latency button responses */
+.zero-latency-button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(79, 70, 229, 0.1);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zero-latency-button:hover {
+  transform: translateY(-1px) translateZ(0);
+  transition-duration: 0.1s;
+}
+
+.zero-latency-button:active {
+  transform: scale(0.96) translateZ(0);
+  opacity: 0.95;
+  transition-duration: 0.05s;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px) scale(1.02);
+  transition: all 0.3s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+/* Optimized loading states */
+.smooth-loading {
+  animation: smooth-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes smooth-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Skeleton loading animation */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Ultra-smooth scrolling */
+.ultra-smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+}
+
+/* Optimized focus states */
+.focus-instant:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+  transition: outline 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduce layout shift */
+.no-layout-shift {
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+/* Optimized modals and overlays */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-content {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Fast input responses */
+.fast-input {
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+}
+
+.fast-input:focus {
+  transform: translateY(-1px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition-duration: 0.15s;
+}
+
+/* Navigation transitions */
+.nav-transition {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-transition:hover {
+  transform: translateX(4px) translateZ(0);
+}
+
+/* Card hover effects */
+.card-instant-hover {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.card-instant-hover:hover {
+  transform: translateY(-4px) translateZ(0);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-instant-hover:active {
+  transform: translateY(-2px) scale(0.99) translateZ(0);
+  transition-duration: 0.1s;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Faster animations on mobile */
+  .instant-feedback,
+  .zero-latency-button,
+  .fast-input,
+  .nav-transition,
+  .card-instant-hover {
+    transition-duration: 0.1s;
+  }
+
+  /* Optimize touch targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px;
+  }
+
+  /* Reduce motion for performance */
+  .mobile-optimized * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.1s !important;
+  }
+
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px !important;
+    transform: translateZ(0);
+  }
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .instant-feedback,
+  .zero-latency-button,
+  .fast-input,
+  .nav-transition,
+  .card-instant-hover,
+  .page-transition-enter,
+  .page-transition-exit {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Hardware acceleration for critical elements */
+.critical-performance {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+  will-change: transform;
+}
+
+/* Optimized images */
+.optimized-image {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  loading: lazy;
+  decoding: async;
+  transform: translateZ(0);
+}
+
+/* Fast hover states */
+.fast-hover {
+  transition: all 0.1s ease-out;
+  will-change: transform;
+}
+
+.fast-hover:hover {
+  will-change: transform;
+}
+
+/* Instant ripple effect */
+.instant-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.instant-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.instant-ripple:active::after {
+  width: 200px;
+  height: 200px;
+}

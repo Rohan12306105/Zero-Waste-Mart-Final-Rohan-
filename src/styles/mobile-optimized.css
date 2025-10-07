@@ -1,0 +1,176 @@
+
+/* Mobile Performance Optimizations */
+
+/* Enhanced hardware acceleration for smooth performance */
+.hardware-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+}
+
+/* Performance optimized classes */
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Enhanced mobile animations with respect for user preferences */
+@media (max-width: 768px) {
+  /* Reduce animations for better performance */
+  * {
+    animation-duration: 0.15s !important;
+    transition-duration: 0.15s !important;
+    animation-fill-mode: both;
+  }
+  
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  /* Optimize scrolling */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+  
+  /* Enhanced touch interactions with haptic feedback */
+  .mobile-touch {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(79, 70, 229, 0.1);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+  }
+  
+  .mobile-touch:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  
+  /* Enhanced button touch targets */
+  .mobile-button {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 16px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Reduce blur effects on mobile */
+  .mobile-blur {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+  
+  /* Optimize gradients */
+  .mobile-gradient {
+    background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%) !important;
+  }
+  
+  /* Reduce shadows */
+  .mobile-shadow {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Optimize font rendering */
+  .mobile-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+  }
+  
+  /* Optimize images */
+  .mobile-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Specific mobile chat optimizations */
+@media (max-width: 768px) {
+  .zerobot-mobile {
+    height: 100vh;
+    height: -webkit-fill-available;
+    max-height: -webkit-fill-available;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  
+  .zerobot-mobile .chat-content {
+    padding: 0.75rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .zerobot-mobile .chat-input {
+    padding: 0.75rem;
+    padding-bottom: env(safe-area-inset-bottom, 0.75rem);
+  }
+  
+  .zerobot-mobile .suggestions-bar {
+    padding: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Fix for iOS viewport units */
+@supports (-webkit-touch-callout: none) {
+  .mobile-full-height {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Prevent zoom on input focus */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Optimize button interactions */
+@media (max-width: 768px) {
+  button, .button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Reduce complex animations on mobile */
+@media (max-width: 768px) {
+  .animate-bounce {
+    animation: none;
+  }
+  
+  .animate-pulse {
+    animation-duration: 1s;
+  }
+}
+
+/* Optimize chat message rendering */
+@media (max-width: 768px) {
+  .chat-message {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+  }
+  
+  .chat-message img {
+    max-width: 100%;
+    height: auto;
+  }
+}

@@ -1,0 +1,192 @@
+/* Global smooth interactions for all buttons and interactive elements */
+
+/* Apply instant feedback to all existing buttons */
+button,
+.btn,
+[role="button"],
+.clickable,
+.interactive {
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: rgba(79, 70, 229, 0.1) !important;
+  cursor: pointer !important;
+  will-change: transform !important;
+}
+
+button:hover,
+.btn:hover,
+[role="button"]:hover,
+.clickable:hover,
+.interactive:hover {
+  transform: translateY(-1px) translateZ(0) !important;
+  transition-duration: 0.1s !important;
+}
+
+button:active,
+.btn:active,
+[role="button"]:active,
+.clickable:active,
+.interactive:active {
+  transform: scale(0.98) translateZ(0) !important;
+  transition-duration: 0.05s !important;
+}
+
+/* Enhanced existing form elements */
+input,
+textarea,
+select {
+  transform: translateZ(0) !important;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-size: 16px !important; /* Prevent zoom on iOS */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  transform: translateY(-1px) translateZ(0) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  transition-duration: 0.15s !important;
+}
+
+/* Enhance existing cards and clickable elements */
+.card,
+.item,
+.product-card,
+.user-card,
+[class*="card"] {
+  transform: translateZ(0) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+}
+
+.card:hover,
+.item:hover,
+.product-card:hover,
+.user-card:hover,
+[class*="card"]:hover {
+  transform: translateY(-4px) translateZ(0) !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Enhance navigation elements */
+nav a,
+.nav-link,
+.navigation-item {
+  transform: translateZ(0) !important;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+nav a:hover,
+.nav-link:hover,
+.navigation-item:hover {
+  transform: translateX(4px) translateZ(0) !important;
+}
+
+/* Enhance modal and overlay performance */
+.modal,
+.overlay,
+.popup,
+.dialog,
+[class*="modal"],
+[class*="dialog"] {
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  will-change: transform, opacity !important;
+}
+
+/* Smooth scrolling for all containers */
+.scroll-container,
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+/* Instant loading states */
+.loading,
+.spinner,
+.skeleton {
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+}
+
+/* Performance boost for images */
+img {
+  transform: translateZ(0) !important;
+  loading: lazy !important;
+  decoding: async !important;
+}
+
+/* Optimize existing animations */
+@keyframes existing-fade {
+  from { opacity: 0; transform: translateY(10px) translateZ(0); }
+  to { opacity: 1; transform: translateY(0) translateZ(0); }
+}
+
+@keyframes existing-slide {
+  from { transform: translateX(-100%) translateZ(0); }
+  to { transform: translateX(0) translateZ(0); }
+}
+
+/* Enhanced focus states */
+*:focus-visible {
+  outline: 2px solid hsl(var(--primary)) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+  transition: outline 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Faster transitions on mobile */
+  * {
+    transition-duration: 0.1s !important;
+    animation-duration: 0.15s !important;
+  }
+
+  /* Optimize touch targets */
+  button,
+  a,
+  .clickable,
+  [role="button"] {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 8px !important;
+  }
+
+  /* Reduce motion for better performance */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* Ultra-smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98) translateZ(0);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1) translateZ(0);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1) translateZ(0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-20px) scale(1.02) translateZ(0);
+  transition: all 0.2s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}

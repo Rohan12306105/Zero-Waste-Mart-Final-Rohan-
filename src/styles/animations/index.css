@@ -1,0 +1,24 @@
+
+/* Main animations index file */
+@import './basic.css';
+@import './button.css';
+@import './chatbot.css';
+@import './cosmic.css';
+@import './forms.css';
+@import './gradient.css';
+@import './home.css';
+@import './hover.css';
+@import './items.css';
+@import './item-form/index.css'; /* Updated to use the directory structure */
+@import './login.css';
+@import './menu.css';
+@import './mobile.css';
+@import './particles.css';
+@import './product.css';
+@import './profile.css'; /* Added new profile animations */
+@import './register.css';
+@import './seller.css';
+@import './star.css';
+@import './tabs.css';
+@import './transitions.css';
+@import './auth.css'; /* New auth animations */

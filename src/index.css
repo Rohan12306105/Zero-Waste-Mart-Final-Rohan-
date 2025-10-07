@@ -1,0 +1,14 @@
+/* CRITICAL PERFORMANCE - Only essential styles loaded immediately */
+@import './styles/core-performance.css';
+
+/* Base styles */
+@import './styles/base.css';
+
+/* Essential layout */
+@import './styles/layout/base.css';
+
+/* Mobile enhanced performance */
+@import './styles/mobile-enhanced.css';
+
+/* Load animations asynchronously for better performance */
+@import './styles/instant-interactions.css' layer(animations);

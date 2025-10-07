@@ -1,0 +1,64 @@
+
+/* Button pulse animations */
+.button-pulse {
+  position: relative;
+}
+
+.button-pulse::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: inherit;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 0 0 rgba(var(--pulse-color, 79, 70, 229), 0.7);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--pulse-color, 79, 70, 229), 0.7);
+  }
+  
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(var(--pulse-color, 79, 70, 229), 0);
+  }
+  
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--pulse-color, 79, 70, 229), 0);
+  }
+}
+
+/* Logout button pulse */
+.logout-pulse {
+  position: relative;
+  overflow: hidden;
+}
+
+.logout-pulse::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(239, 68, 68, 0.15);
+  top: 0;
+  left: -100%;
+  transform: skewX(-20deg);
+  animation: logout-sweep 3s infinite;
+}
+
+@keyframes logout-sweep {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}

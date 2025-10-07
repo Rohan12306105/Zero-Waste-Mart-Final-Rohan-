@@ -1,0 +1,291 @@
+/* Enhanced Mobile Interactions for Smooth User Experience */
+
+/* Touch interaction optimizations */
+.mobile-interactive {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(79, 70, 229, 0.1);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.mobile-interactive:active {
+  transform: scale(0.98) translateZ(0);
+  opacity: 0.9;
+}
+
+/* Button optimizations for mobile */
+.mobile-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.mobile-button:hover {
+  transform: translateY(-1px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-button:active {
+  transform: translateY(0) scale(0.98) translateZ(0);
+  transition-duration: 0.1s;
+}
+
+/* Card interactions */
+.mobile-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+.mobile-card:hover {
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: hsl(var(--primary));
+}
+
+.mobile-card:active {
+  transform: translateY(0) scale(0.99) translateZ(0);
+}
+
+/* Input field optimizations */
+.mobile-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 16px; /* Prevents zoom on iOS */
+  border: 2px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mobile-input:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Dropdown and select optimizations */
+.mobile-select {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 16px;
+  background: hsl(var(--background));
+  border: 2px solid hsl(var(--border));
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-select:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* List item interactions */
+.mobile-list-item {
+  padding: 16px;
+  border-bottom: 1px solid hsl(var(--border));
+  transition: all 0.15s ease;
+  cursor: pointer;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.mobile-list-item:hover {
+  background: hsl(var(--muted));
+  transform: translateX(4px) translateZ(0);
+}
+
+.mobile-list-item:active {
+  background: hsl(var(--muted));
+  transform: translateX(2px) scale(0.99) translateZ(0);
+}
+
+/* Navigation item interactions */
+.mobile-nav-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.mobile-nav-item:hover {
+  background: hsl(var(--accent));
+  transform: translateX(2px) translateZ(0);
+}
+
+.mobile-nav-item.active {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+}
+
+/* Tab interactions */
+.mobile-tab {
+  padding: 12px 16px;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.mobile-tab:hover {
+  background: hsl(var(--muted));
+  border-bottom-color: hsl(var(--primary));
+}
+
+.mobile-tab.active {
+  background: hsl(var(--background));
+  border-bottom-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+/* Modal and dialog optimizations */
+.mobile-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.mobile-modal-content {
+  background: hsl(var(--background));
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Toast and notification optimizations */
+.mobile-toast {
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Loading state optimizations */
+.mobile-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.mobile-loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid hsl(var(--muted));
+  border-top: 2px solid hsl(var(--primary));
+  border-radius: 50%;
+  animation: mobile-spinner 1s linear infinite;
+}
+
+@keyframes mobile-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Accessibility improvements for mobile */
+@media (max-width: 768px) {
+  /* Focus indicators */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Improve contrast for better readability */
+  .mobile-high-contrast {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    border: 2px solid hsl(var(--border));
+  }
+
+  /* Ensure minimum touch target size */
+  button, 
+  input[type="button"], 
+  input[type="submit"], 
+  input[type="reset"],
+  a,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  .mobile-interactive {
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .mobile-toast {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-interactive,
+  .mobile-button,
+  .mobile-card,
+  .mobile-input,
+  .mobile-select,
+  .mobile-list-item,
+  .mobile-nav-item,
+  .mobile-tab {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

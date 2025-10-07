@@ -1,0 +1,5 @@
+
+/* Seller dashboard specific animations - now modular */
+/* This file now serves as an entry point to imported modular components */
+
+@import './seller/index.css';

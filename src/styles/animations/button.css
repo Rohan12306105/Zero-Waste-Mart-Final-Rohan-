@@ -1,0 +1,5 @@
+
+/* This file imports all button animation modules */
+/* It's kept for backward compatibility but we recommend using the modular imports directly */
+
+@import './button/index.css';

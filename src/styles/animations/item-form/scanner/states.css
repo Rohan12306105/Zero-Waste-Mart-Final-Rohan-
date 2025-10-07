@@ -1,0 +1,90 @@
+
+/* Scanner states animations */
+.scanner-idle {
+  position: relative;
+}
+
+.scanner-idle::after {
+  content: 'Ready to scan';
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(99, 102, 241, 0.1);
+  color: rgba(99, 102, 241, 0.8);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.scanner-idle:hover::after {
+  opacity: 1;
+}
+
+/* Scanning animation */
+.scanner-active {
+  position: relative;
+  overflow: hidden;
+  animation: activePulse 2s infinite;
+}
+
+@keyframes activePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.3);
+  }
+}
+
+/* Success state */
+.scanner-success {
+  position: relative;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.6);
+  animation: successBounce 0.5s;
+}
+
+@keyframes successBounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Error state */
+.scanner-error {
+  position: relative;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.6);
+  animation: errorShake 0.4s;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* Detected item highlight */
+.detected-item {
+  outline: 2px solid rgba(16, 185, 129, 0.5);
+  position: relative;
+  animation: detectedPulse 1.5s infinite;
+}
+
+@keyframes detectedPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}

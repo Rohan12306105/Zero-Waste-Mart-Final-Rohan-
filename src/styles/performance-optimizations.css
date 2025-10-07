@@ -1,0 +1,192 @@
+/* Performance Optimizations for Mobile */
+
+/* GPU acceleration for better performance */
+.gpu-layer {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Optimize images for mobile */
+.mobile-image-optimized {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  loading: lazy;
+  decoding: async;
+}
+
+/* Smooth scrolling optimizations */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Reduce layout shifts */
+.prevent-layout-shift {
+  contain: layout style;
+}
+
+/* Memory-efficient animations */
+@media (max-width: 768px) {
+  .memory-efficient {
+    will-change: auto;
+  }
+  
+  .memory-efficient:hover,
+  .memory-efficient:focus,
+  .memory-efficient:active {
+    will-change: transform, opacity;
+  }
+}
+
+/* Optimized transitions for mobile */
+.mobile-transition {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Battery-saving mode for low-power devices */
+@media (prefers-reduced-motion: reduce) {
+  .battery-save {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* High contrast mode optimizations */
+@media (prefers-contrast: high) {
+  .high-contrast-optimized {
+    border: 2px solid;
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* Network-aware optimizations */
+.slow-connection {
+  animation-duration: 0.1s !important;
+  transition-duration: 0.1s !important;
+}
+
+.slow-connection img {
+  loading: lazy;
+  decoding: async;
+}
+
+.slow-connection video {
+  preload: none;
+}
+
+/* Touch interaction optimizations */
+.touch-optimized {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent zoom on input focus */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    transform: translateZ(0);
+  }
+}
+
+/* Optimized focus states */
+.focus-optimized:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduce repaints */
+.reduce-repaints {
+  contain: layout style paint;
+}
+
+/* Optimize scrollbar for mobile */
+@media (max-width: 768px) {
+  .mobile-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .mobile-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .mobile-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+}
+
+/* Intersection observer optimizations */
+.lazy-load {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lazy-load.loaded {
+  opacity: 1;
+}
+
+/* Critical rendering path optimization */
+.above-fold {
+  contain: layout;
+}
+
+.below-fold {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: 300px;
+}
+
+/* Debounced interactions */
+.debounced-interaction {
+  pointer-events: none;
+}
+
+.debounced-interaction.ready {
+  pointer-events: auto;
+}
+
+/* Hardware acceleration for lists */
+.mobile-list-item {
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+.mobile-list-item:hover,
+.mobile-list-item:focus,
+.mobile-list-item:active {
+  will-change: transform;
+}
+
+/* Optimized gradients for mobile */
+@media (max-width: 768px) {
+  .mobile-gradient {
+    background: linear-gradient(180deg, 
+      hsl(var(--background)) 0%, 
+      hsl(var(--muted)) 100%);
+  }
+}
+
+/* Reduce motion for performance */
+@media (prefers-reduced-motion: reduce) {
+  .respect-motion-preference {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
