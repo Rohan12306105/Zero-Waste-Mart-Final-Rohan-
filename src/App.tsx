@@ -48,7 +48,7 @@ function AppRoutes() {
             <Route path="/register" element={<Register />} />
           </Route>
           <Route path="/auth/callback" element={<AuthCallback />} />
-          <Route path="/Team" element={<Team />} /> {/* 👈 ADD THIS LINE */}
+          <Route path="/Team" element={<Team.tsx />} /> {/* 👈 ADD THIS LINE */}
 
           <Route element={<PrivateRoute />}>
             <Route element={<DashboardLayout />}>
